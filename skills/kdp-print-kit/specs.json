@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "name": "KDP print specs",
+    "version": "1.0.0",
+    "checked": "2026-12-17",
+    "units": "inches unless a key says otherwise (pt = 1/72 in, px = pixels)",
+    "note": "Each value carries the KDP help page it was checked against. 'confirmed': false means Amazon's own pages don't state it, or state it inconsistently; verify those against KDP's cover calculator / template generator before relying on them.",
+    "sources": {
+      "cover": "https://kdp.amazon.com/en_US/help/topic/G201953020",
+      "trim_bleed_margins": "https://kdp.amazon.com/help/topic/G201834560",
+      "print_options": "https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6",
+      "print_options_alt": "https://kdp.amazon.com/help/topic/G201834180",
+      "hardcover_cover": "https://kdp.amazon.com/en_US/help/topic/GDTKFJPNQCBTMRV6",
+      "hardcover_parts": "https://kdp.amazon.com/en_US/help/topic/GKZVNAAFYWVKZWL8",
+      "ebook_cover": "https://kdp.amazon.com/help/topic/G200645690",
+      "low_content_barcode": "https://kdp.amazon.com/en_US/help/topic/GGE5T76TWKA85DJM",
+      "third_party_hardcover": "https://coverlabpro.com/blog/kdp-hardcover-cover-guide.html"
+    }
+  },
+
+  "papers": {
+    "_doc": "Ink + paper combinations KDP sells. spine_in_per_page is the thickness KDP multiplies by page count for paperback spine width.",
+    "bw_white":       {"label": "Black ink, white paper",          "ink": "bw",             "spine_in_per_page": 0.002252, "min_pages": 24, "paperback": true,  "hardcover": true,  "source": "cover", "confirmed": true},
+    "bw_cream":       {"label": "Black ink, cream paper",          "ink": "bw",             "spine_in_per_page": 0.0025,   "min_pages": 24, "paperback": true,  "hardcover": true,  "source": "cover", "confirmed": true},
+    "bw_groundwood":  {"label": "Black ink, groundwood paper",     "ink": "bw",             "spine_in_per_page": 0.00235,  "min_pages": 24, "paperback": true,  "hardcover": false, "source": "trim_bleed_margins", "confirmed": true,
+                       "note": "Groundwood is paperback only (print_options). The cover page doesn't list it; the trim page gives 0.00235 in/page."},
+    "standard_color": {"label": "Standard color ink, white paper", "ink": "standard_color", "spine_in_per_page": 0.002252, "min_pages": 72, "paperback": true,  "hardcover": false, "source": "cover", "confirmed": false,
+                       "note": "Cover page: standard color = 0.002252 in/page. Trim page only says 'Color paper: 0.002347'. Using the cover page's value; check KDP's calculator for standard color books."},
+    "premium_color":  {"label": "Premium color ink, white paper",  "ink": "premium_color",  "spine_in_per_page": 0.002347, "min_pages": 24, "paperback": true,  "hardcover": true,  "source": "cover", "confirmed": true}
+  },
+
+  "paperback": {
+    "bleed": {"value": 0.125, "source": "cover", "confirmed": true, "note": "Top, bottom and outside edges of the cover."},
+    "page_count_rounding": {"value": "round odd counts up to even", "source": "trim_bleed_margins", "confirmed": true},
+    "large_trim_rule": {"width_over": 6.12, "height_over": 9.0, "source": "print_options", "confirmed": true,
+                        "note": "Wider than 6.12 in or taller than 9 in counts as a large trim (affects printing cost)."},
+    "custom_trim": {"width_min": 4.0, "width_max": 8.5, "height_min": 6.0, "height_max": 11.69, "source": "print_options", "confirmed": true},
+    "trims_us": {
+      "_doc": "kdp.amazon.com paperback trims. max_pages per paper key; null = not offered. Min pages: 24 (72 for standard color).",
+      "5x8":       {"w": 5.0,  "h": 8.0,   "max_pages": {"bw_white": 828, "bw_cream": 776, "bw_groundwood": 812, "standard_color": 600, "premium_color": 828}},
+      "5.06x7.81": {"w": 5.06, "h": 7.81,  "max_pages": {"bw_white": 828, "bw_cream": 776, "bw_groundwood": 812, "standard_color": 600, "premium_color": 828}},
+      "5.25x8":    {"w": 5.25, "h": 8.0,   "max_pages": {"bw_white": 828, "bw_cream": 776, "bw_groundwood": 812, "standard_color": 600, "premium_color": 828}},
+      "5.5x8.5":   {"w": 5.5,  "h": 8.5,   "max_pages": {"bw_white": 828, "bw_cream": 776, "bw_groundwood": 812, "standard_color": 600, "premium_color": 828}},
+      "6x9":       {"w": 6.0,  "h": 9.0,   "max_pages": {"bw_white": 828, "bw_cream": 776, "bw_groundwood": 812, "standard_color": 600, "premium_color": 828}},
+      "6.14x9.21": {"w": 6.14, "h": 9.21,  "max_pages": {"bw_white": 828, "bw_cream": 776, "bw_groundwood": 812, "standard_color": 600, "premium_color": 828}},
+      "6.69x9.61": {"w": 6.69, "h": 9.61,  "max_pages": {"bw_white": 828, "bw_cream": 776, "bw_groundwood": 812, "standard_color": 600, "premium_color": 828}},
+      "7x10":      {"w": 7.0,  "h": 10.0,  "max_pages": {"bw_white": 828, "bw_cream": 776, "bw_groundwood": 812, "standard_color": 600, "premium_color": 828}},
+      "7.44x9.69": {"w": 7.44, "h": 9.69,  "max_pages": {"bw_white": 828, "bw_cream": 776, "bw_groundwood": 812, "standard_color": 600, "premium_color": 828}},
+      "7.5x9.25":  {"w": 7.5,  "h": 9.25,  "max_pages": {"bw_white": 828, "bw_cream": 776, "bw_groundwood": 812, "standard_color": 600, "premium_color": 828}},
+      "8x10":      {"w": 8.0,  "h": 10.0,  "max_pages": {"bw_white": 828, "bw_cream": 776, "bw_groundwood": 812, "standard_color": 600, "premium_color": 828}},
+      "8.25x6":    {"w": 8.25, "h": 6.0,   "max_pages": {"bw_white": 800, "bw_cream": 750, "bw_groundwood": 784, "standard_color": 600, "premium_color": 800}},
+      "8.25x8.25": {"w": 8.25, "h": 8.25,  "max_pages": {"bw_white": 800, "bw_cream": 750, "bw_groundwood": 784, "standard_color": 600, "premium_color": 800}},
+      "8.27x11.69":{"w": 8.27, "h": 11.69, "max_pages": {"bw_white": 780, "bw_cream": 730, "bw_groundwood": 764, "standard_color": null, "premium_color": 590}, "note": "A4"},
+      "8.5x8.5":   {"w": 8.5,  "h": 8.5,   "max_pages": {"bw_white": 590, "bw_cream": 550, "bw_groundwood": 578, "standard_color": 600, "premium_color": 590}},
+      "8.5x11":    {"w": 8.5,  "h": 11.0,  "max_pages": {"bw_white": 590, "bw_cream": 550, "bw_groundwood": 578, "standard_color": 600, "premium_color": 590}},
+      "source": "trim_bleed_margins", "confirmed": true
+    },
+    "trims_jp": {
+      "_doc": "kdp.amazon.co.jp paperback trims. Standard color is not offered on .co.jp.",
+      "4.06x7.17": {"w": 4.06, "h": 7.17}, "4.13x6.81": {"w": 4.13, "h": 6.81}, "4.41x6.85": {"w": 4.41, "h": 6.85},
+      "5x7.4": {"w": 5.0, "h": 7.4}, "5.04x7.17": {"w": 5.04, "h": 7.17}, "5.83x8.27": {"w": 5.83, "h": 8.27},
+      "5.98x8.58": {"w": 5.98, "h": 8.58}, "5.98x8.94": {"w": 5.98, "h": 8.94}, "7.17x10.12": {"w": 7.17, "h": 10.12},
+      "7.17x8.11": {"w": 7.17, "h": 8.11}, "8.27x10.12": {"w": 8.27, "h": 10.12}, "8.27x11.69": {"w": 8.27, "h": 11.69},
+      "source": "trim_bleed_margins", "confirmed": true
+    }
+  },
+
+  "cover": {
+    "formula": {"width": "bleed + back + spine + front + bleed", "height": "bleed + trim_h + bleed", "source": "cover", "confirmed": true},
+    "text_inside_trim": {"value": 0.125, "source": "cover", "confirmed": true, "note": "Front/back cover text at least 0.125 in inside the trim lines."},
+    "border_inside_trim": {"value": 0.25, "source": "cover", "confirmed": true, "note": "Borders, if used, at least 0.25 in inside the trim."},
+    "min_font_pt": {"value": 7, "source": "cover", "confirmed": true},
+    "min_dpi": {"value": 300, "source": "cover", "confirmed": true},
+    "file_size_mb": {"recommended_max": 40, "hard_max": 650, "source": "cover", "confirmed": true},
+    "color": {"value": "CMYK images, one color space, no spot colors, no color profiles", "source": "cover", "confirmed": true,
+              "note": "KDP asks for CMYK and to avoid multiple color spaces; RGB files are commonly accepted and converted, so preflight warns rather than fails."},
+    "transparency": {"value": "flatten all transparency", "source": "cover", "confirmed": true},
+    "spine_text": {
+      "min_pages": 79, "clearance": 0.0625, "fold_variance": 0.0625, "cover_creator_min_pages": 80,
+      "source": "cover", "confirmed": false,
+      "note": "Cover page: 'at least 79 pages to add spine text'. Trim page: 'only print spine text on books with more than 79 pages'. Preflight fails under 79 and warns at exactly 79. KDP also states spine shift 'up to 0.0125\" (3.2mm)', and those two numbers don't match (0.125 in = 3.2 mm)."
+    },
+    "barcode": {
+      "w": 2.0, "h": 1.2, "position": "lower right of back cover",
+      "offset_from_spine_fold": 0.25, "offset_from_bottom_trim": 0.25,
+      "source": "low_content_barcode", "confirmed": false,
+      "note": "Size and corner are confirmed (KDP places a 2 x 1.2 in white box in the lower right of the back cover). The 0.25 in offsets from the spine and bottom are this kit's assumption; KDP's text gives none for paperbacks. Right-to-left books put it lower left."
+    }
+  },
+
+  "interior": {
+    "bleed": {"add_width": 0.125, "add_height": 0.25, "source": "trim_bleed_margins", "confirmed": true,
+              "note": "Bleed only on top, bottom and outside edge. If one page bleeds, the whole file must be set up with bleed."},
+    "gutter_by_pages": {
+      "rows": [[24, 150, 0.375], [151, 300, 0.5], [301, 500, 0.625], [501, 700, 0.75], [701, 828, 0.875]],
+      "source": "trim_bleed_margins", "confirmed": true
+    },
+    "outside_margin": {"no_bleed": 0.25, "bleed": 0.375, "source": "trim_bleed_margins", "confirmed": true,
+                       "note": "Applies to top, bottom and outside margins."},
+    "min_dpi": {"value": 300, "recommended": 600, "source": "trim_bleed_margins", "confirmed": true},
+    "min_font_pt": {"value": 7, "source": "trim_bleed_margins", "confirmed": true},
+    "min_line_weight_pt": {"value": 0.75, "source": "trim_bleed_margins", "confirmed": true},
+    "min_gray_fill_pct": {"value": 10, "source": "trim_bleed_margins", "confirmed": true},
+    "max_file_mb": {"value": 650, "source": "trim_bleed_margins", "confirmed": true},
+    "fonts_embedded": {"value": true, "source": "trim_bleed_margins", "confirmed": true}
+  },
+
+  "hardcover": {
+    "trims": {
+      "5.5x8.5": {"w": 5.5, "h": 8.5}, "6x9": {"w": 6.0, "h": 9.0},
+      "6.14x9.21": {"w": 6.14, "h": 9.21}, "7x10": {"w": 7.0, "h": 10.0}, "8.25x11": {"w": 8.25, "h": 11.0},
+      "source": "print_options", "confirmed": true
+    },
+    "pages": {"min": 75, "max": 550, "papers": ["bw_white", "bw_cream", "premium_color"], "source": "print_options", "confirmed": true},
+    "headband_over_pages": {"value": 120, "source": "hardcover_parts", "confirmed": true},
+    "board_thickness_mm": {"value": 2, "source": "hardcover_parts", "confirmed": true},
+    "hinge": {"value": 0.4, "source": "hardcover_cover", "confirmed": true, "note": "0.4 in (10 mm) between the spine and the safe area on front and back."},
+    "content_from_edge": {"value": 0.635, "source": "hardcover_cover", "confirmed": true, "note": "'All text and images should be 0.635 in (16 mm) from the edge', 0.125 in inside the margin line."},
+    "barcode": {"w": 2.0, "h": 1.2, "min_from_bottom": 0.76, "min_from_hinge": 0.25, "source": "hardcover_cover", "confirmed": true},
+    "wrap": {"value": 0.591, "source": "third_party_hardcover", "confirmed": false,
+             "note": "KDP's page says '0.51\" (15 mm)'; 15 mm is 0.591 in. Third-party guides and KDP's templates use 0.591. Using 0.591."},
+    "panel_add_width": {"value": 0.197, "source": "third_party_hardcover", "confirmed": false, "note": "Board overhang added to trim width on each cover panel."},
+    "panel_add_height": {"value": 0.236, "source": "third_party_hardcover", "confirmed": false},
+    "spine_board_add": {"value": 0.189, "source": "third_party_hardcover", "confirmed": false,
+                        "note": "Hardcover spine = pages x paper thickness + 0.189 in. KDP publishes no formula; use KDP's calculator and pass --cover-size to override."},
+    "min_dpi": {"value": 300, "source": "hardcover_cover", "confirmed": true},
+    "file_size_mb": {"recommended_max": 40, "hard_max": 650, "source": "hardcover_cover", "confirmed": true}
+  },
+
+  "ebook_cover": {
+    "ideal_px": {"w": 1600, "h": 2560}, "min_px": {"w": 625, "h": 1000}, "max_px": 10000,
+    "ratio_h_over_w": 1.6, "formats": ["jpg", "jpeg", "tif", "tiff"], "max_mb": 50, "color": "RGB",
+    "light_cover_border": "3-4 px medium gray",
+    "source": "ebook_cover", "confirmed": true
+  }
+}

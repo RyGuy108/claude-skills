@@ -8,6 +8,6 @@ mkdir -p dist
 for dir in skills/*/; do
   name="$(basename "$dir")"
   [ -f "$dir/SKILL.md" ] || { echo "skip $name: no SKILL.md" >&2; continue; }
-  (cd skills && zip -qrX "../dist/$name.zip" "$name" -x '*.DS_Store')
+  (cd skills && zip -qrX "../dist/$name.zip" "$name" -x '*.DS_Store' '*/__pycache__/*' '*/.pytest_cache/*')
   echo "dist/$name.zip"
 done
