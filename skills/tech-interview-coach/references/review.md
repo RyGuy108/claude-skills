@@ -10,7 +10,7 @@ Add a card for every miss in any round, with a title someone could act on and
 a one-line note on what went wrong:
 
 ```bash
-python3 ${CLAUDE_SKILL_DIR}/scripts/coach.py review add --kind coding \
+python3 <skill-dir>/scripts/coach.py review add --kind coding \
   --title "Merge intervals: touching intervals" --note "used < instead of <= when merging" \
   --source "drill 2026-12-12" --tags intervals,sorting
 ```
@@ -35,7 +35,7 @@ dimension, a design trade-off they couldn't explain.
    (solved with one hint or slowly; keeps its box), `miss` (back to box 1).
 
    ```bash
-   python3 ${CLAUDE_SKILL_DIR}/scripts/coach.py review grade --id R004 --grade clean
+   python3 <skill-dir>/scripts/coach.py review grade --id R004 --grade clean
    ```
 
 4. When nothing is due, say when the next card is due and suggest new material.

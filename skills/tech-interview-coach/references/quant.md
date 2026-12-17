@@ -8,9 +8,9 @@ probability puzzles and market-making games (see Jane Street's own interview pag
 ## quant math: timed mental math
 
 ```bash
-python3 ${CLAUDE_SKILL_DIR}/scripts/coach.py math new --count 80 --minutes 8
+python3 <skill-dir>/scripts/coach.py math new --count 80 --minutes 8
 # later, with the candidate's answers in a file or on stdin:
-python3 ${CLAUDE_SKILL_DIR}/scripts/coach.py math score --answers workspace/math-answers.txt
+python3 <skill-dir>/scripts/coach.py math score --answers workspace/math-answers.txt
 ```
 
 - `new` prints only the questions and starts the timer; the key stays in the

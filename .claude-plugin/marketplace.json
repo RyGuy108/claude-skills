@@ -1,10 +1,10 @@
 {
-  "name": "shanks-claude-skills",
+  "name": "shanks-agentic-skills",
   "owner": {
     "name": "Ryan Shankar",
     "url": "https://github.com/RyGuy108"
   },
-  "description": "Skills by Ryan Shankar for research, publishing, job search and interview prep.",
+  "description": "Agent skills by Ryan Shankar for research, publishing, job search and interview prep.",
   "version": "0.2.0",
   "plugins": [
     {
@@ -15,8 +15,8 @@
         "name": "Ryan Shankar",
         "url": "https://github.com/RyGuy108"
       },
-      "homepage": "https://github.com/RyGuy108/shanks-claude-skills",
-      "repository": "https://github.com/RyGuy108/shanks-claude-skills",
+      "homepage": "https://github.com/RyGuy108/shanks-agentic-skills",
+      "repository": "https://github.com/RyGuy108/shanks-agentic-skills",
       "license": "MIT",
       "keywords": [
         "research",
@@ -39,8 +39,8 @@
         "name": "Ryan Shankar",
         "url": "https://github.com/RyGuy108"
       },
-      "homepage": "https://github.com/RyGuy108/shanks-claude-skills",
-      "repository": "https://github.com/RyGuy108/shanks-claude-skills",
+      "homepage": "https://github.com/RyGuy108/shanks-agentic-skills",
+      "repository": "https://github.com/RyGuy108/shanks-agentic-skills",
       "license": "MIT",
       "keywords": [
         "kdp",
@@ -65,8 +65,8 @@
         "name": "Ryan Shankar",
         "url": "https://github.com/RyGuy108"
       },
-      "homepage": "https://github.com/RyGuy108/shanks-claude-skills",
-      "repository": "https://github.com/RyGuy108/shanks-claude-skills",
+      "homepage": "https://github.com/RyGuy108/shanks-agentic-skills",
+      "repository": "https://github.com/RyGuy108/shanks-agentic-skills",
       "license": "MIT",
       "keywords": [
         "outreach",
@@ -89,8 +89,8 @@
         "name": "Ryan Shankar",
         "url": "https://github.com/RyGuy108"
       },
-      "homepage": "https://github.com/RyGuy108/shanks-claude-skills",
-      "repository": "https://github.com/RyGuy108/shanks-claude-skills",
+      "homepage": "https://github.com/RyGuy108/shanks-agentic-skills",
+      "repository": "https://github.com/RyGuy108/shanks-agentic-skills",
       "license": "MIT",
       "keywords": [
         "job-search",
@@ -113,8 +113,8 @@
         "name": "Ryan Shankar",
         "url": "https://github.com/RyGuy108"
       },
-      "homepage": "https://github.com/RyGuy108/shanks-claude-skills",
-      "repository": "https://github.com/RyGuy108/shanks-claude-skills",
+      "homepage": "https://github.com/RyGuy108/shanks-agentic-skills",
+      "repository": "https://github.com/RyGuy108/shanks-agentic-skills",
       "license": "MIT",
       "keywords": [
         "interview-prep",

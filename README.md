@@ -1,6 +1,6 @@
-# shanks-claude-skills
+# shanks-agentic-skills
 
-Skills for Claude by Ryan Shankar. Each skill is a folder under `skills/` with a `SKILL.md`, and works in the Claude app (claude.ai, desktop and mobile) and in Claude Code.
+Skills by Ryan Shankar for Claude and other AI agents. Each skill is a folder under `skills/` with a `SKILL.md`, written to the open [Agent Skills](https://agentskills.io/specification) format, so the same folder works in the Claude app, Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot, OpenCode and any other agent that reads that format. Agents that don't read skills can still use them through [AGENTS.md](AGENTS.md).
 
 ## Skills
 
@@ -28,7 +28,7 @@ A sample 8.5 x 11 in, 120-page cover built by the kit, shown with its guides (bl
 
 ## Install in the Claude app
 
-1. Download the skill's zip (for example `prior-art-check.zip` or `tech-interview-coach.zip`) from the [latest release](https://github.com/RyGuy108/shanks-claude-skills/releases/latest). Don't unzip it.
+1. Download the skill's zip (for example `prior-art-check.zip` or `tech-interview-coach.zip`) from the [latest release](https://github.com/RyGuy108/shanks-agentic-skills/releases/latest). Don't unzip it.
 2. If you haven't already, turn on code execution: **Settings > Capabilities > Code execution and file creation** (called **Create and edit files** in newer layouts). On Team and Enterprise plans an admin must allow skills.
 3. Open **Plugins** in the sidebar (or claude.ai/plugins), click **Add**, choose **Upload plugin**, and pick the zip. If your sidebar shows **Customize** instead, go to **Customize > Skills**, click **+**, **Create skill**, then **Upload a skill**.
 
@@ -39,30 +39,59 @@ Claude then uses the skill whenever a conversation calls for it. To build the zi
 As a plugin, from this repository's marketplace:
 
 ```
-/plugin marketplace add RyGuy108/shanks-claude-skills
-/plugin install prior-art-check@shanks-claude-skills
-/plugin install kdp-print-kit@shanks-claude-skills
-/plugin install tech-outreach@shanks-claude-skills
-/plugin install job-apply@shanks-claude-skills
-/plugin install tech-interview-coach@shanks-claude-skills
+/plugin marketplace add RyGuy108/shanks-agentic-skills
+/plugin install prior-art-check@shanks-agentic-skills
+/plugin install kdp-print-kit@shanks-agentic-skills
+/plugin install tech-outreach@shanks-agentic-skills
+/plugin install job-apply@shanks-agentic-skills
+/plugin install tech-interview-coach@shanks-agentic-skills
 ```
 
-Install only the ones you want. From the shell: `claude plugin marketplace add RyGuy108/shanks-claude-skills`, then `claude plugin install <skill>@shanks-claude-skills`. Pull later updates with `/plugin marketplace update shanks-claude-skills`.
+Install only the ones you want. From the shell: `claude plugin marketplace add RyGuy108/shanks-agentic-skills`, then `claude plugin install <skill>@shanks-agentic-skills`. Pull later updates with `/plugin marketplace update shanks-agentic-skills`.
 
 Or copy a skill folder into your personal skills directory, which every project sees:
 
 ```
-git clone https://github.com/RyGuy108/shanks-claude-skills
-cp -R shanks-claude-skills/skills/<skill> ~/.claude/skills/
+git clone https://github.com/RyGuy108/shanks-agentic-skills
+cp -R shanks-agentic-skills/skills/<skill> ~/.claude/skills/
 ```
 
 Use `.claude/skills/` inside a project instead to share the skill with that project only.
+
+## Install in other agents
+
+The skill folder is the same everywhere; only where you put it changes. Codex, Gemini CLI, GitHub Copilot and OpenCode all read `~/.agents/skills/` (every project) and `.agents/skills/` in a project, so one copy there serves all four:
+
+```
+git clone https://github.com/RyGuy108/shanks-agentic-skills
+mkdir -p ~/.agents/skills
+cp -R shanks-agentic-skills/skills/<skill> ~/.agents/skills/
+```
+
+Each agent's own folders, from its docs:
+
+| Agent | Personal folder | Project folder |
+| :- | :- | :- |
+| [OpenAI Codex](https://learn.chatgpt.com/docs/build-skills) | `~/.agents/skills/` | `.agents/skills/` (from the working folder up to the repo root) |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `~/.gemini/skills/` or `~/.agents/skills/` | `.gemini/skills/` or `.agents/skills/` |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) (cloud agent, code review, CLI, VS Code and JetBrains agent mode) | `~/.copilot/skills/` or `~/.agents/skills/` | `.github/skills/`, `.claude/skills/` or `.agents/skills/` |
+| [OpenCode](https://opencode.ai/docs/skills/) | `~/.config/opencode/skills/`, `~/.claude/skills/` or `~/.agents/skills/` | `.opencode/skills/`, `.claude/skills/` or `.agents/skills/` |
+
+Gemini CLI can also install straight from GitHub: `gemini skills install https://github.com/RyGuy108/shanks-agentic-skills.git --path skills/<skill>`.
+
+### Any other agent
+
+Point the agent at [AGENTS.md](AGENTS.md) (many agents read an `AGENTS.md` at the repo root on their own), or paste a skill's `SKILL.md` into its instructions. Each `SKILL.md` says when to use the skill and what to do; files it mentions (`scripts/`, `references/`, `assets/`) are relative to that skill's folder, and `<skill-dir>` in a command means that folder's path.
+
+### Requirements
+
+The scripts are plain Python and run the same under any agent. Each skill with scripts has a `requirements.txt`: kdp-print-kit needs `pip install -r requirements.txt`; job-apply, tech-outreach and tech-interview-coach use only the standard library (Python 3.10 or 3.11+). prior-art-check has no scripts. Skills that browse or search use whatever web search, browser or paper-search tool the agent has, and fall back to public sites.
 
 ## Adding a skill
 
 1. Add `skills/<name>/SKILL.md`, with `name: <name>` in its front matter (lowercase letters, digits and hyphens; the folder name must match).
 2. Add an entry for it to `.claude-plugin/marketplace.json`, with `"source": "./"`, `"strict": false` and `"skills": ["./skills/<name>"]`, so each skill installs as its own plugin.
-3. Run `claude plugin validate .` and `scripts/build-zips.sh`, then attach `dist/<name>.zip` to a new release.
+3. Run `python3 scripts/validate_skills.py` (checks the Agent Skills rules and flags Claude-only paths), `claude plugin validate .` and `scripts/build-zips.sh`, then attach `dist/<name>.zip` to a new release. CI runs the first check on every push.
 
 ## License
 

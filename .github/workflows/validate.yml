@@ -1,0 +1,27 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check skills against the Agent Skills spec
+        run: python3 scripts/validate_skills.py
+      - name: Check marketplace.json parses
+        run: python3 -m json.tool .claude-plugin/marketplace.json > /dev/null
+      - name: Smoke-test the stdlib scripts
+        run: |
+          python3 skills/job-apply/scripts/jobkit.py --help > /dev/null
+          python3 skills/tech-outreach/scripts/outreach.py --help > /dev/null
+          python3 skills/tech-interview-coach/scripts/coach.py --help > /dev/null
+      - name: Test kdp-print-kit
+        run: |
+          pip install -r skills/kdp-print-kit/requirements.txt
+          python3 -m pytest -q skills/kdp-print-kit/tests

@@ -23,7 +23,7 @@ Say which you chose in the review summary.
 6. **Summary (optional)**: one line, cited with `refs`, only if it adds focus.
 7. **Write the plan** to the application's output folder and build:
    ```bash
-   python3 ${CLAUDE_SKILL_DIR}/scripts/jobkit.py resume build plan.json --out-dir <profile>/output/<app>/
+   python3 <skill-dir>/scripts/jobkit.py resume build plan.json --out-dir <profile>/output/<app>/
    ```
    It writes `resume.pdf` and `resume.docx`, or explains what the profile doesn't support or how far past one page it runs. Fix and rebuild. Upload the PDF unless the form asks for Word.
 

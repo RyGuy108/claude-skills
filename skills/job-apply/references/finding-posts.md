@@ -37,7 +37,7 @@ LinkedIn, Indeed and similar boards prohibit automated use. If the owner points 
 5. **Write the candidates** to `<profile>/output/search-<YYYY-MM-DD>.json` as a list of `{"url", "company", "role", "posted", "date_source"}` (plus `"job_id"` and `"location"` when the posting shows them) where `posted` is the raw value (ISO date, epoch, or the label text) and `date_source` says where it came from ("greenhouse first_published", "json-ld", "listing text").
 6. **Classify**:
    ```bash
-   python3 ${CLAUDE_SKILL_DIR}/scripts/jobkit.py posts filter <profile>/output/search-<date>.json
+   python3 <skill-dir>/scripts/jobkit.py posts filter <profile>/output/search-<date>.json
    ```
    `recent` means the oldest possible age is ≤ 7 days. "1 week ago" can mean 7-13 days, so it's `unverified`. `in-log` means you've already handled that job (same posting, or same company and job ID); the output shows its status. A same or similar role at the company under another job ID stays in its group, with a note in its reason.
 

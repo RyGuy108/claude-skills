@@ -8,8 +8,8 @@ method: orient, hypothesize, confirm, fix the cause.
 ## Bundled exercise
 
 ```bash
-python3 ${CLAUDE_SKILL_DIR}/scripts/coach.py exercise list
-python3 ${CLAUDE_SKILL_DIR}/scripts/coach.py exercise copy debug-shop
+python3 <skill-dir>/scripts/coach.py exercise list
+python3 <skill-dir>/scripts/coach.py exercise copy debug-shop
 ```
 
 `debug-shop` is a small checkout package with three planted bugs and a

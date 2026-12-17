@@ -21,11 +21,11 @@ The owner stays in control: you prepare, they approve, then you submit.
 The profile is a private, git-ignored folder (see `references/profile.md`): `profile.toml` (facts), `answers.toml` (standard answers and EEO choices), `hooks.md` (the owner's guidance on hooks, themes and tone) and `resumes/` (master resume and CV).
 
 ```bash
-python3 ${CLAUDE_SKILL_DIR}/scripts/jobkit.py profile check        # finds the profile, lists gaps
-python3 ${CLAUDE_SKILL_DIR}/scripts/jobkit.py profile sources      # citable ids and their text
+python3 <skill-dir>/scripts/jobkit.py profile check        # finds the profile, lists gaps
+python3 <skill-dir>/scripts/jobkit.py profile sources      # citable ids and their text
 ```
 
-This skill's folder is `${CLAUDE_SKILL_DIR}` (Claude Code and Cowork fill in the path). Commands in the reference files write that folder as a placeholder; run them with the same path. Where nothing is filled in (chat on claude.ai, Codex, ChatGPT), use the folder this SKILL.md is in. Warnings about `draft = true` entries mean the owner hasn't confirmed them: you may use them in drafts, but name them in the review summary.
+`<skill-dir>` means this skill's folder, the one this SKILL.md is in; use its absolute path. The reference files write commands the same way. This works the same in any agent that reads Agent Skills (Claude, Codex, Gemini CLI, GitHub Copilot, OpenCode and others) and in ChatGPT. Warnings about `draft = true` entries mean the owner hasn't confirmed them: you may use them in drafts, but name them in the review summary.
 
 Read `hooks.md` before writing anything; it is the owner's direction on what to lead with.
 
@@ -65,7 +65,7 @@ Your team schedules 40,000 visits a day [[posting]].
 ```
 
 ```bash
-python3 ${CLAUDE_SKILL_DIR}/scripts/jobkit.py trace draft.md --posting posting.txt \
+python3 <skill-dir>/scripts/jobkit.py trace draft.md --posting posting.txt \
   --company "Lumen Health" --role "Backend Engineer" --max-chars 600 --out final.txt
 ```
 
@@ -97,12 +97,12 @@ The scripts need Python 3.11+ and nothing else. If an environment can't run them
 
 Use whatever browser control the current assistant has; the workflow is the same.
 
-- **Claude with Claude in Chrome** (Claude Code via `claude --chrome`, or the Chrome extension): `navigate`, `read_page` / `get_page_text`, `find`, `form_input`, `computer` (click, type), `file_upload`, `javascript_tool`.
-- **Codex**: a browser MCP server such as Chrome DevTools MCP (`navigate_page`, `take_snapshot`, `fill`, `fill_form`, `upload_file`, `click`) or Playwright MCP (`browser_navigate`, `browser_snapshot`, `browser_type`, `browser_file_upload`, `browser_click`).
+- **Claude in Chrome** (Claude Code via `claude --chrome`, or the Chrome extension): `navigate`, `read_page` / `get_page_text`, `find`, `form_input`, `computer` (click, type), `file_upload`, `javascript_tool`.
+- **Codex, Gemini CLI, GitHub Copilot, OpenCode and other agents**: a browser MCP server such as Chrome DevTools MCP (`navigate_page`, `take_snapshot`, `fill`, `fill_form`, `upload_file`, `click`) or Playwright MCP (`browser_navigate`, `browser_snapshot`, `browser_type`, `browser_file_upload`, `browser_click`).
 - **ChatGPT**: agent mode's browser. It cannot attach local files on its own; ask the owner to upload the resume when the form needs it.
 - **No browser available**: prepare everything, then give the owner a field-by-field fill sheet (the review summary) to paste from.
 
-### Keeping the Chrome tab group open
+### Keeping the Chrome tab group open (Claude in Chrome only)
 
 Claude in Chrome can only reach the tabs in its own tab group. Closing the last tab in that group ends the group, every tab id you held stops working, and a half-filled form is usually lost. So:
 

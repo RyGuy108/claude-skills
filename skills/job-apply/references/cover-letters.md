@@ -19,7 +19,7 @@ Address it to a named person if the posting names the hiring manager; otherwise 
 4. Draft with `[[source-id]]` citations.
 5. Run the trace check:
    ```bash
-   python3 ${CLAUDE_SKILL_DIR}/scripts/jobkit.py trace cover-letter.draft.md --posting posting.txt \
+   python3 <skill-dir>/scripts/jobkit.py trace cover-letter.draft.md --posting posting.txt \
      --company "<Company>" --role "<Role>" --min-words 250 --max-words 350 --out cover-letter.txt
    ```
 6. Re-read it as the hiring manager. Cut any sentence that would survive unchanged in a letter to a different company.

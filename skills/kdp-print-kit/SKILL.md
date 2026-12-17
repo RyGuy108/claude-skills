@@ -72,7 +72,7 @@ When reporting to the user, lead with FAILs in plain words and say how to fix ea
 - A clean preflight is a check against known rejection causes, not a promise KDP will accept the file. Say so.
 - Hardcover sizes use third-party formulas because KDP publishes no formula (see `specs.json`, `"confirmed": false`). For hardcovers, have the user read the exact cover size from KDP's cover calculator and pass `--cover-size W H` to `build` and `preflight`.
 - CMYK conversion is a simple formula without an ICC profile; bright blues and greens can print duller. If colour matters, the user should convert in a tool with a print profile.
-- Don't upload to KDP, publish, or fill in KDP's forms for the user. The AI-content disclosure on KDP is the user's to answer: text Claude wrote and images an AI model drew count as AI-generated there, even after edits.
+- Don't upload to KDP, publish, or fill in KDP's forms for the user. The AI-content disclosure on KDP is the user's to answer: text an AI assistant wrote and images an AI model drew count as AI-generated there, even after edits.
 - Low-content books (no ISBN): KDP places its barcode itself; keep the barcode box clear anyway.
 
 ## Spec values not confirmed on KDP's own pages

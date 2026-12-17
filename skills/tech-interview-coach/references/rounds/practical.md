@@ -8,7 +8,7 @@ extensible code and steady progress more than clever algorithms.
 ## Bundled exercise
 
 ```bash
-python3 ${CLAUDE_SKILL_DIR}/scripts/coach.py exercise copy practical-event-replay --stage 1
+python3 <skill-dir>/scripts/coach.py exercise copy practical-event-replay --stage 1
 ```
 
 Four stages: balances from JSON lines, then duplicates and ordering, then
@@ -16,7 +16,7 @@ overdrafts and transfers, then history queries. Unlock the next stage only when
 the current tests pass:
 
 ```bash
-python3 ${CLAUDE_SKILL_DIR}/scripts/coach.py exercise copy practical-event-replay --stage 2
+python3 <skill-dir>/scripts/coach.py exercise copy practical-event-replay --stage 2
 ```
 
 The candidate's own `replayer.py` is never overwritten; stage specs and tests are
