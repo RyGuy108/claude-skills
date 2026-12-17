@@ -7,11 +7,14 @@ on:
 jobs:
   skills:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
       - name: Check skills against the Agent Skills spec
         run: python3 scripts/validate_skills.py
       - name: Check marketplace.json parses
@@ -21,6 +24,11 @@ jobs:
           python3 skills/job-apply/scripts/jobkit.py --help > /dev/null
           python3 skills/tech-outreach/scripts/outreach.py --help > /dev/null
           python3 skills/tech-interview-coach/scripts/coach.py --help > /dev/null
+      - name: Test job-apply, tech-outreach and tech-interview-coach
+        run: |
+          for s in job-apply tech-outreach tech-interview-coach; do
+            python3 -m unittest discover -s tests/$s -t tests/$s
+          done
       - name: Test kdp-print-kit
         run: |
           pip install -r skills/kdp-print-kit/requirements.txt
