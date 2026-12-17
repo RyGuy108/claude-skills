@@ -26,6 +26,36 @@ Skills by Ryan Shankar for Claude and other AI agents. Each skill is a folder un
 
 A sample 8.5 x 11 in, 120-page cover built by the kit, shown with its guides (bleed, trim, safe area, spine folds, barcode box). Every KDP number lives in `skills/kdp-print-kit/specs.json` with the help page it came from. Four values aren't confirmed on KDP's own pages: the hardcover wrap, board and spine allowances (third-party figures; read hardcover sizes from KDP's cover calculator), the barcode box offset, the standard color spine thickness, and whether spine text needs at least 79 or more than 79 pages. Run the tests with `python -m pytest skills/kdp-print-kit/tests`.
 
+### tech-interview-coach
+
+The skill's scripts are plain Python, so these are real runs of `scripts/coach.py` in a terminal (the solution, answers and review cards are samples).
+
+![coach.py check running tests, a stress test and a scaling test on a buggy interval-merge solution](docs/tech-interview-coach/code-check.png)
+
+1. **Bug:** the sample solution uses `<` instead of `<=`, so intervals that only touch are not merged.
+2. **Hidden test:** the failing hidden case is reported by name only; its input and expected output stay hidden.
+3. **Stress test:** compared with a brute-force reference on 300 random inputs, it reports the smallest input that breaks the solution.
+4. **Scaling, brute force:** timing on growing inputs estimates the brute-force reference as about quadratic.
+5. **Scaling, candidate:** the sort-then-sweep solution comes out about linear (n or n log n).
+
+![coach.py math generating a timed set and scoring sample answers](docs/tech-interview-coach/mental-math.png)
+
+1. **Timed set:** a seeded set of questions; the answer key stays in the session file.
+2. **Flexible answers:** `3/4` is accepted for "3/4 as a decimal" because answers are compared as exact fractions.
+3. **Negative marking:** 6 right and 1 wrong at `--negative 1` gives 5 points; the blank answer costs nothing.
+4. **By type:** accuracy per question type shows which kinds to drill.
+5. **Misses:** each wrong answer is listed with the correct one.
+
+![coach.py review adding, grading and scheduling cards over several days](docs/tech-interview-coach/review-queue.png)
+
+1. **New card:** a weak spot starts in box 1 and is due the next day.
+2. **Clean solve:** the card moves to box 2 and comes back in 3 days.
+3. **Miss:** the card stays in box 1 and is due again the next day.
+4. **Next box:** another clean solve moves it to box 3, due in 7 days (the waits are 1, 3, 7, 14 and 30 days).
+5. **Summary:** active and retired counts and the next due date.
+
+Reproduce: `python3 skills/tech-interview-coach/scripts/coach.py check|math|review ...` as shown in each image, with `TECH_INTERVIEW_HOME` pointed at a scratch folder.
+
 ## Install in the Claude app
 
 1. Download the skill's zip (for example `prior-art-check.zip` or `tech-interview-coach.zip`) from the [latest release](https://github.com/RyGuy108/shanks-agentic-skills/releases/latest). Don't unzip it.
@@ -91,7 +121,19 @@ The scripts are plain Python and run the same under any agent. Each skill with s
 
 1. Add `skills/<name>/SKILL.md`, with `name: <name>` in its front matter (lowercase letters, digits and hyphens; the folder name must match).
 2. Add an entry for it to `.claude-plugin/marketplace.json`, with `"source": "./"`, `"strict": false` and `"skills": ["./skills/<name>"]`, so each skill installs as its own plugin.
-3. Run `python3 scripts/validate_skills.py` (checks the Agent Skills rules and flags Claude-only paths), `claude plugin validate .` and `scripts/build-zips.sh`, then attach `dist/<name>.zip` to a new release. CI runs the first check on every push.
+3. Run `python3 scripts/validate_skills.py` (checks the Agent Skills rules and flags Claude-only paths), `claude plugin validate .` and `scripts/build-zips.sh`, then attach `dist/<name>.zip` to a new release. CI runs the first check on every push, along with each skill's tests.
+
+## Tests
+
+Each skill with scripts has tests. kdp-print-kit keeps its own in `skills/kdp-print-kit/tests` (`python -m pytest skills/kdp-print-kit/tests`). The others live in `tests/<skill>/`, outside the skill folders, so the installable zips stay small. They use only the standard library:
+
+```
+python3 -m unittest discover -s tests/job-apply -t tests/job-apply
+python3 -m unittest discover -s tests/tech-outreach -t tests/tech-outreach
+python3 -m unittest discover -s tests/tech-interview-coach -t tests/tech-interview-coach
+```
+
+job-apply's tests run against a fictional profile (`tests/job-apply/fixtures/jordan`) and a local mock careers site (`tests/job-apply/mock-site`).
 
 ## License
 

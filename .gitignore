@@ -1,5 +1,12 @@
 dist/
 .DS_Store
 __pycache__/
+*.pyc
 .pytest_cache/
-__pycache__/
+
+# job-apply: the owner's private profile and generated applications, never committed
+# (tests/job-apply/test_repo.py checks this with git check-ignore).
+/profile/
+/skills/job-apply/profile/
+*-workspace/
+mock-submissions.jsonl
