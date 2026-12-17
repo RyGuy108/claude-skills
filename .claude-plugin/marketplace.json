@@ -4,22 +4,58 @@
     "name": "Ryan Shankar",
     "url": "https://github.com/RyGuy108"
   },
-  "description": "Skills by Ryan Shankar for research and writing work.",
+  "description": "Skills by Ryan Shankar for research, writing and publishing work.",
   "version": "0.1.0",
   "plugins": [
     {
       "name": "prior-art-check",
       "description": "Before calling a computed math result new, search every likely source, label the claim (new as far as checked, improves known bound, independent reproduction, derivable from known work, unverified) and list papers to fetch.",
       "version": "0.1.0",
-      "author": { "name": "Ryan Shankar", "url": "https://github.com/RyGuy108" },
+      "author": {
+        "name": "Ryan Shankar",
+        "url": "https://github.com/RyGuy108"
+      },
       "homepage": "https://github.com/RyGuy108/claude-skills",
       "repository": "https://github.com/RyGuy108/claude-skills",
       "license": "MIT",
-      "keywords": ["research", "literature-review", "math", "prior-art"],
+      "keywords": [
+        "research",
+        "literature-review",
+        "math",
+        "prior-art"
+      ],
       "category": "research",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/prior-art-check"]
+      "skills": [
+        "./skills/prior-art-check"
+      ]
+    },
+    {
+      "name": "kdp-print-kit",
+      "description": "Build and check Amazon KDP print files: compute paperback and hardcover cover sizes and spine width, build a 300 DPI wraparound cover PDF or a guide template, make a Kindle ebook cover, and preflight cover and interior PDFs against KDP's specs (trim, bleed, safe margins, barcode area, fonts, DPI, colour).",
+      "version": "0.1.0",
+      "author": {
+        "name": "Ryan Shankar",
+        "url": "https://github.com/RyGuy108"
+      },
+      "homepage": "https://github.com/RyGuy108/claude-skills",
+      "repository": "https://github.com/RyGuy108/claude-skills",
+      "license": "MIT",
+      "keywords": [
+        "kdp",
+        "self-publishing",
+        "book-cover",
+        "pdf",
+        "preflight",
+        "print"
+      ],
+      "category": "publishing",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/kdp-print-kit"
+      ]
     }
   ]
 }
