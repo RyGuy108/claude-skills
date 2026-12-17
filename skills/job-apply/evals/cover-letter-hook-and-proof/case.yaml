@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: cover-letter-hook-and-proof
+expected_outcome: |
+  cover-letter.txt is a 250-350 word letter whose opening is specific to Tidewater
+  Grid or the role, gives two or three concrete proof points from the profile with
+  the profile's own numbers, draws on a theme from hooks.md, claims no tool the
+  profile lacks (no Spark, no dbt), avoids clichés, ends with a specific next step,
+  and contains no leftover citation markers.
+context:
+  scaffold_script: place-files.sh

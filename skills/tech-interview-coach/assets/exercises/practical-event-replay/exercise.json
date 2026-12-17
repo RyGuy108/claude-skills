@@ -1,0 +1,9 @@
+{
+  "name": "practical-event-replay",
+  "kind": "practical",
+  "title": "Replay a stream of account events",
+  "language": "python",
+  "minutes": 60,
+  "stages": 4,
+  "summary": "Build a small event replayer in parts. Each stage adds a requirement and its tests; the next stage unlocks only when the current tests pass, like a practical integration round."
+}

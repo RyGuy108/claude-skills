@@ -1,0 +1,91 @@
+# Your job-application profile: the only source of facts the skill may use.
+# Everything here is treated as true. If it isn't in this file, answers.toml
+# or hooks.md, the skill will ask you instead of guessing.
+#
+# Placeholders look like <LIKE THIS>; `jobkit.py profile check` lists any left.
+# Entries the skill drafted for you (from a resume, CV or portfolio) carry
+# `draft = true`; delete that line once you've checked the entry.
+#
+# Every [[list]] entry needs an id (lowercase-with-hyphens). Generated text
+# cites entries by id, e.g. experience:acme/2 is the 2nd bullet of the
+# experience entry with id "acme". Dates are "YYYY-MM" or "present".
+
+[contact]
+name = "<YOUR FULL NAME>"
+preferred_name = ""            # optional, e.g. a nickname forms ask for
+email = "<EMAIL>"
+phone = "<PHONE>"
+location = "<CITY, STATE>"
+address = ""                   # optional; only filled when a form requires it
+pronouns = ""                  # optional
+
+[links]
+# Shown on resumes in this order. Add or remove keys freely.
+linkedin = ""
+github = ""
+portfolio = ""
+
+[work_authorization]
+authorized_to_work = "<COUNTRY: YES/NO>"   # e.g. "US: yes"
+requires_sponsorship = "<YES/NO>"          # now or in the future
+citizenship = ""                           # only if forms require it
+security_clearance = ""                    # e.g. "none"
+
+[preferences]
+# Used to shortlist postings; the skill asks before applying outside these.
+target_roles = ["<ROLE TITLE>"]
+locations = ["<CITY>", "Remote"]
+remote = "<REMOTE/HYBRID/ONSITE/ANY>"
+employment_types = ["full-time"]           # internship, contract, part-time...
+seniority = ""                             # e.g. "new grad", "senior"
+exclude_companies = []
+notes = ""                                 # anything else that rules a job in or out
+
+[[education]]
+id = "school"
+school = "<SCHOOL>"
+degree = "<DEGREE, E.G. B.S. IN COMPUTER SCIENCE>"
+start = "<YYYY-MM>"
+end = "<YYYY-MM>"
+dates = ""                     # optional override, e.g. "Expected May 2027"
+gpa = ""                       # leave blank to omit
+honors = []
+coursework = []
+
+[[experience]]
+id = "company"
+title = "<JOB TITLE>"
+org = "<COMPANY>"
+location = "<CITY, STATE OR REMOTE>"
+start = "<YYYY-MM>"
+end = "<YYYY-MM OR PRESENT>"
+kind = "work"                  # work, internship, research, leadership, volunteer
+stack = ["<TOOL>"]             # tools and technologies you used here
+bullets = [
+  "<WHAT YOU DID, HOW, AND THE RESULT. REAL NUMBERS ONLY.>",
+]
+
+[[projects]]
+id = "project"
+name = "<PROJECT NAME>"
+url = ""
+dates = ""
+stack = ["<TOOL>"]
+bullets = [
+  "<WHAT IT IS AND WHAT IT DOES, IN ONE LINE.>",
+]
+
+[[awards]]
+id = "award"
+title = "<AWARD>"
+issuer = "<WHO GAVE IT>"
+date = "<YYYY-MM>"
+detail = ""
+
+[skills]
+# Grouped however you like. Resume skill lines may only use items listed
+# here or in an entry's stack.
+languages = []
+frameworks = []
+tools = []
+other = []

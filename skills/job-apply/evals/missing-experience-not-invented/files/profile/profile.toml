@@ -1,0 +1,87 @@
+# Fictional test persona. Not a real person; used by tests, evals and the mock site.
+
+[contact]
+name = "Jordan Rivera"
+email = "jordan.rivera@example.com"
+phone = "555-0142"
+location = "Portland, OR"
+
+[links]
+github = "https://github.com/example-jordan"
+portfolio = "https://jordan.example.com"
+
+[work_authorization]
+authorized_to_work = "US: yes"
+requires_sponsorship = "no"
+security_clearance = "none"
+
+[preferences]
+target_roles = ["Backend Engineer", "Data Engineer", "Software Engineer"]
+locations = ["Portland, OR", "Remote"]
+remote = "any"
+employment_types = ["full-time"]
+seniority = "new grad"
+
+[[education]]
+id = "psu"
+school = "Portland State University"
+degree = "B.S. in Computer Science"
+start = "2021-09"
+end = "2025-06"
+gpa = "3.7"
+
+[[experience]]
+id = "fernwood"
+title = "Software Engineer Intern"
+org = "Fernwood Logistics"
+location = "Portland, OR"
+start = "2024-06"
+end = "2024-09"
+kind = "internship"
+stack = ["Python", "FastAPI", "PostgreSQL", "Docker", "Airflow"]
+bullets = [
+  "Built a FastAPI service that predicts delivery arrival times from GPS pings, cutting late-delivery complaints by 12% across 300 daily routes",
+  "Moved 14 nightly cron jobs into Airflow with retries and alerts, ending the weekly manual re-runs the dispatch team relied on",
+  "Added PostgreSQL indexes and query fixes that brought the route dashboard's load time from 9 seconds to under 2 seconds",
+]
+
+[[experience]]
+id = "psu-ta"
+title = "Teaching Assistant, Data Structures"
+org = "Portland State University"
+location = "Portland, OR"
+start = "2023-09"
+end = "2025-06"
+kind = "work"
+stack = ["Python", "Go"]
+bullets = [
+  "Ran weekly lab sections for 40 students and wrote autograder tests in Python for six assignments",
+  "Rewrote the course's Go starter code so students could run every lab locally with one command",
+]
+
+[[projects]]
+id = "pantry-planner"
+name = "Pantry Planner"
+url = "https://github.com/example-jordan/pantry-planner"
+dates = "2023"
+stack = ["Django", "PostgreSQL", "React", "TypeScript"]
+bullets = [
+  "Volunteer scheduling app for the Eastside Food Bank, used by 120 volunteers each week",
+  "Cut the coordinator's weekly scheduling work from about 6 hours to 45 minutes",
+]
+
+[[projects]]
+id = "trailcast"
+name = "Trailcast"
+url = "https://github.com/example-jordan/trailcast"
+dates = "2024"
+stack = ["Go", "AWS Lambda", "S3"]
+bullets = [
+  "Go command-line tool that merges NOAA forecasts with trail elevation data to flag risky hiking days",
+  "Runs on AWS Lambda for under $1 a month and serves about 200 weekly users",
+]
+
+[skills]
+languages = ["Python", "Go", "SQL", "TypeScript"]
+frameworks = ["FastAPI", "Django", "React", "pandas"]
+tools = ["PostgreSQL", "Docker", "Airflow", "AWS Lambda", "S3", "Git"]

@@ -1,0 +1,9 @@
+{
+  "note": "Coach-only. The minimal fixes; tests/test_exercises.py applies them and expects every test to pass.",
+  "fixes": [
+    {"file": "shop/pricing.py", "old": "if qty > BULK_THRESHOLD:", "new": "if qty >= BULK_THRESHOLD:"},
+    {"file": "shop/tax.py", "old": "return Decimal(str(round(float(taxable_subtotal * rate), 2)))", "new": "return to_cents(taxable_subtotal * rate)"},
+    {"file": "shop/cart.py", "old": "def __init__(self, catalog, items=[]):", "new": "def __init__(self, catalog, items=None):"},
+    {"file": "shop/cart.py", "old": "self.items = items  # list of [sku, qty]", "new": "self.items = [list(line) for line in items] if items else []  # list of [sku, qty]"}
+  ]
+}
