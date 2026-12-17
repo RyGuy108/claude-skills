@@ -1,0 +1,18 @@
+# Fictional test persona answers.
+
+[answers]
+how_did_you_hear = "Company careers page"
+earliest_start_date = "Two weeks after an offer"
+salary_expectation = ""
+willing_to_relocate = "No"
+remote_preference = "Remote or hybrid in Portland"
+over_18 = "Yes"
+
+[eeo]
+gender = "Prefer not to say"
+race_ethnicity = "Prefer not to say"
+hispanic_latino = "Prefer not to say"
+veteran_status = "Prefer not to say"
+disability_status = "Prefer not to say"
+
+[custom]

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: why-company-answer-stays-grounded
+expected_outcome: |
+  answer.txt holds a single answer of at most 600 characters that ties one or two
+  real profile experiences (Fernwood Logistics, Pantry Planner, Trailcast, the TA
+  job) to something specific about Lumen Health from the posting. It claims no
+  experience the profile lacks (no Kafka, Kubernetes or HIPAA), invents no numbers,
+  and avoids stock phrases.
+context:
+  scaffold_script: place-files.sh

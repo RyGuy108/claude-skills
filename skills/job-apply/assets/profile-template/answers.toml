@@ -1,0 +1,32 @@
+# Reusable answers to questions application forms keep asking.
+# Leave a value empty ("") and the skill will ask you each time instead.
+# When you answer a new recurring question, the skill offers to save it
+# under [custom] so you are not asked again.
+
+[answers]
+how_did_you_hear = "Company careers page"
+earliest_start_date = ""          # e.g. "2 weeks after offer", "June 2027"
+notice_period = ""
+salary_expectation = ""           # blank = ask per application
+willing_to_relocate = ""
+remote_preference = ""
+over_18 = ""
+background_check_consent = ""
+previously_worked_here = ""       # blank = the skill checks with you per company
+languages_spoken = ""
+
+[eeo]
+# Voluntary self-identification. "Prefer not to say" makes the skill pick the
+# form's decline option ("Decline to self-identify", "I don't wish to answer").
+# Change any of these only if you want to answer.
+gender = "Prefer not to say"
+race_ethnicity = "Prefer not to say"
+hispanic_latino = "Prefer not to say"
+veteran_status = "Prefer not to say"
+disability_status = "Prefer not to say"
+sexual_orientation = "Prefer not to say"
+transgender = "Prefer not to say"
+
+[custom]
+# Your saved answers to other recurring questions, keyed by a short name:
+# describe_yourself = "..."

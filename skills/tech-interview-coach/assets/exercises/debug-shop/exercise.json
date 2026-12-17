@@ -1,0 +1,9 @@
+{
+  "name": "debug-shop",
+  "kind": "debugging",
+  "title": "Checkout service with failing tests",
+  "language": "python",
+  "minutes": 45,
+  "stages": 0,
+  "summary": "A small multi-file checkout package (catalog, cart, pricing, tax, inventory). Several tests fail. Find and fix the bugs using the tests, without rewriting working code."
+}

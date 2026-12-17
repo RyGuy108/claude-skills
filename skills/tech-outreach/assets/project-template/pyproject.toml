@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "{{name}}"
+version = "0.1.0"
+description = "{{description}}"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "{{author}}"}]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+{{name}} = "{{package}}.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["{{package}}*"]

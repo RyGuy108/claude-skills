@@ -1,11 +1,11 @@
 {
-  "name": "ryguy108-skills",
+  "name": "shanks-claude-skills",
   "owner": {
     "name": "Ryan Shankar",
     "url": "https://github.com/RyGuy108"
   },
-  "description": "Skills by Ryan Shankar for research, writing and publishing work.",
-  "version": "0.1.0",
+  "description": "Skills by Ryan Shankar for research, publishing, job search and interview prep.",
+  "version": "0.2.0",
   "plugins": [
     {
       "name": "prior-art-check",
@@ -15,8 +15,8 @@
         "name": "Ryan Shankar",
         "url": "https://github.com/RyGuy108"
       },
-      "homepage": "https://github.com/RyGuy108/claude-skills",
-      "repository": "https://github.com/RyGuy108/claude-skills",
+      "homepage": "https://github.com/RyGuy108/shanks-claude-skills",
+      "repository": "https://github.com/RyGuy108/shanks-claude-skills",
       "license": "MIT",
       "keywords": [
         "research",
@@ -39,8 +39,8 @@
         "name": "Ryan Shankar",
         "url": "https://github.com/RyGuy108"
       },
-      "homepage": "https://github.com/RyGuy108/claude-skills",
-      "repository": "https://github.com/RyGuy108/claude-skills",
+      "homepage": "https://github.com/RyGuy108/shanks-claude-skills",
+      "repository": "https://github.com/RyGuy108/shanks-claude-skills",
       "license": "MIT",
       "keywords": [
         "kdp",
@@ -55,6 +55,78 @@
       "strict": false,
       "skills": [
         "./skills/kdp-print-kit"
+      ]
+    },
+    {
+      "name": "tech-outreach",
+      "description": "Cold outreach for engineering roles that leads with work: research a company or a job post, build a small project that fits their real problems, and draft short notes to the right person for you to send.",
+      "version": "0.2.0",
+      "author": {
+        "name": "Ryan Shankar",
+        "url": "https://github.com/RyGuy108"
+      },
+      "homepage": "https://github.com/RyGuy108/shanks-claude-skills",
+      "repository": "https://github.com/RyGuy108/shanks-claude-skills",
+      "license": "MIT",
+      "keywords": [
+        "outreach",
+        "job-search",
+        "startups",
+        "networking"
+      ],
+      "category": "career",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/tech-outreach"
+      ]
+    },
+    {
+      "name": "job-apply",
+      "description": "Find job postings from the past 7 days and prepare truthful applications (answers, cover letters, a tailored one-page resume) from your own profile. Never submits without your OK.",
+      "version": "0.2.0",
+      "author": {
+        "name": "Ryan Shankar",
+        "url": "https://github.com/RyGuy108"
+      },
+      "homepage": "https://github.com/RyGuy108/shanks-claude-skills",
+      "repository": "https://github.com/RyGuy108/shanks-claude-skills",
+      "license": "MIT",
+      "keywords": [
+        "job-search",
+        "applications",
+        "cover-letter",
+        "resume"
+      ],
+      "category": "career",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/job-apply"
+      ]
+    },
+    {
+      "name": "tech-interview-coach",
+      "description": "Interview prep for software engineering, quant, forward deployed engineering and technical PM roles: live company research, mock rounds with code run against tests, rubric scoring and spaced review of weak spots.",
+      "version": "0.2.0",
+      "author": {
+        "name": "Ryan Shankar",
+        "url": "https://github.com/RyGuy108"
+      },
+      "homepage": "https://github.com/RyGuy108/shanks-claude-skills",
+      "repository": "https://github.com/RyGuy108/shanks-claude-skills",
+      "license": "MIT",
+      "keywords": [
+        "interview-prep",
+        "leetcode",
+        "quant",
+        "system-design"
+      ],
+      "category": "career",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/tech-interview-coach"
       ]
     }
   ]
