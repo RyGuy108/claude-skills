@@ -9,7 +9,7 @@
    browser extension, a TypeScript library or another stack, use the same
    layout ideas by hand: source, tests, CI, README, license.
 2. Set the git author to the user (their name and their GitHub noreply address
-   or the address they give), not to Claude. Don't add AI co-author trailers
+   or the address they give), not to the AI agent. Don't add AI co-author trailers
    unless the user asks for them.
 3. Create the repo under the user's account as **private**, unless the profile
    says new repos start public.

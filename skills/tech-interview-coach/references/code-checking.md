@@ -38,7 +38,7 @@ visible cases, never the hidden ones):
   Aim for 3 visible and 6-10 hidden.
 
 ```bash
-python3 ${CLAUDE_SKILL_DIR}/scripts/coach.py check cases --solution workspace/sol.py --tests workspace/tests.json
+python3 <skill-dir>/scripts/coach.py check cases --solution workspace/sol.py --tests workspace/tests.json
 ```
 
 Failed visible cases show the input, expected and actual output. Failed hidden
@@ -53,7 +53,7 @@ reference (`workspace/ref.py`, obviously correct, can be slow) and a generator
 inputs), then:
 
 ```bash
-python3 ${CLAUDE_SKILL_DIR}/scripts/coach.py check stress --solution workspace/sol.py \
+python3 <skill-dir>/scripts/coach.py check stress --solution workspace/sol.py \
   --reference workspace/ref.py --generator workspace/gen.py --function merge_intervals --trials 300
 ```
 
@@ -71,7 +71,7 @@ To check a complexity claim, give the generator a size argument,
 (the same function serves the stress test with `n` left out), then:
 
 ```bash
-python3 ${CLAUDE_SKILL_DIR}/scripts/coach.py check scale --solution workspace/sol.py \
+python3 <skill-dir>/scripts/coach.py check scale --solution workspace/sol.py \
   --generator workspace/gen.py --function merge_intervals --sizes 2000,4000,8000,16000,32000
 ```
 
@@ -88,7 +88,7 @@ answer, compile it if needed, and use `--cmd` with cases that give `stdin` and
 
 ```bash
 javac -d workspace workspace/Main.java
-python3 ${CLAUDE_SKILL_DIR}/scripts/coach.py check cases --tests workspace/io-tests.json --cmd "java -cp workspace Main"
+python3 <skill-dir>/scripts/coach.py check cases --tests workspace/io-tests.json --cmd "java -cp workspace Main"
 ```
 
 If the compiler isn't installed, say so and fall back to tracing by hand.

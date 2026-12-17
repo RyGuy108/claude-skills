@@ -81,17 +81,16 @@ interviewer would. When there's no shell, ask the candidate to keep time.
 `scripts/coach.py` (Python 3.11+, standard library only):
 
 ```bash
-python3 ${CLAUDE_SKILL_DIR}/scripts/coach.py state init|status|export|import
-python3 ${CLAUDE_SKILL_DIR}/scripts/coach.py review add|grade|due|summary
-python3 ${CLAUDE_SKILL_DIR}/scripts/coach.py math new|score
-python3 ${CLAUDE_SKILL_DIR}/scripts/coach.py check cases|stress|scale
-python3 ${CLAUDE_SKILL_DIR}/scripts/coach.py research filter --file lookup.json --markdown
-python3 ${CLAUDE_SKILL_DIR}/scripts/coach.py exercise list|copy <name>
-python3 ${CLAUDE_SKILL_DIR}/scripts/coach.py package   # zip of this skill for uploading
+python3 <skill-dir>/scripts/coach.py state init|status|export|import
+python3 <skill-dir>/scripts/coach.py review add|grade|due|summary
+python3 <skill-dir>/scripts/coach.py math new|score
+python3 <skill-dir>/scripts/coach.py check cases|stress|scale
+python3 <skill-dir>/scripts/coach.py research filter --file lookup.json --markdown
+python3 <skill-dir>/scripts/coach.py exercise list|copy <name>
+python3 <skill-dir>/scripts/coach.py package   # zip of this skill for uploading
 ```
 
-This skill's folder is `${CLAUDE_SKILL_DIR}` (Claude Code fills in the path). Where
-nothing is filled in (claude.ai chat, Codex, ChatGPT), use the folder this SKILL.md
-is in; the commands in the reference files use the same placeholder. Where scripts
+`<skill-dir>` means this skill's folder, the one this SKILL.md is in, in any
+agent; use its absolute path. The commands in the reference files use the same placeholder. Where scripts
 can't run at all, do the same steps by hand (keep the review queue and scores in
 `coach_state.md`) and say once that results weren't checked by running code.

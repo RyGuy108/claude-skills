@@ -47,7 +47,7 @@ forum thread, or a company page that moved.
    `scripts/research_filter.py`) and run:
 
    ```bash
-   python3 ${CLAUDE_SKILL_DIR}/scripts/coach.py research filter --file <path> --markdown
+   python3 <skill-dir>/scripts/coach.py research filter --file <path> --markdown
    ```
 
    It keeps reports from the last 12 months, uses older ones only when fewer

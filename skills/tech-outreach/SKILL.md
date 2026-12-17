@@ -104,11 +104,10 @@ Save the tracker after every stage (`outreach.py track ...`).
 ## Scripts
 
 `scripts/outreach.py` (Python 3.10+, standard library only), for example
-`python3 "${CLAUDE_SKILL_DIR}/scripts/outreach.py" note check --channel linkedin --file note.txt`.
+`python3 "<skill-dir>/scripts/outreach.py" note check --channel linkedin --file note.txt`.
 
-This skill's folder is `${CLAUDE_SKILL_DIR}` (Claude Code fills in the path).
-Where nothing is filled in (Codex, claude.ai chat, ChatGPT), use the folder this
-SKILL.md is in, as an absolute path; `outreach.py` in the reference files means
+`<skill-dir>` means this skill's folder, the one this SKILL.md is in, in any
+agent; use its absolute path; `outreach.py` in the reference files means
 the same script. Run it from the user's working folder, not from the skill folder,
 so files they name resolve. Where scripts can't run, do the steps by hand and say
 once that nothing was checked by a script.
